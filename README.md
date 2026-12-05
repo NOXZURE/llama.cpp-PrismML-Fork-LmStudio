@@ -12,6 +12,23 @@
 > **No compilation is required.** Download the appropriate pre-built runtime from [Releases](../../releases), extract it, and install the backend into `%USERPROFILE%\.lmstudio\extensions\backends\`. Look at Quick Start for a full guide.
 
 
+### Errors Fixed by This Runtime
+
+If you try to load a PrismML Bonsai model (Bonsai 1, Bonsai 2, Bonsai 2.5, of variants like `*-PQ2_0.gguf`, `*-PTQ1_0.gguf`, `*-Q2_0_g64.gguf`) on LM Studio's stock `llama.cpp` runtime, it will fail with one of these errors:
+
+* **LM Studio popup (`Failed to load model`):**
+  ```text
+  error loading model: llama_model_loader: failed to load model from <path>\...gguf
+  ```
+* **Server / debug log (`gguf_init_from_reader` / `model_load_failed`):**
+  ```text
+  gguf_init_from_reader: tensor 'output.weight' has invalid ggml type <id>. should be in [0, ...)
+  gguf_init_from_reader: failed to read tensor info
+  llama_model_load: error loading model: llama_model_loader: failed to load model from <path>\...gguf
+  ```
+
+Stock `llama.cpp` does not recognize PrismML's custom ggml tensor types, which causes the model loader to exit. Installing and selecting the PrismML runtime from this repo fixes both errors.
+
 
 <div align="center">
 
