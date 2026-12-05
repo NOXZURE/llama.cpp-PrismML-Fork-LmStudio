@@ -1,0 +1,46 @@
+{
+  "version": "2.83.0",
+  "domains": [
+    "llm",
+    "embedding"
+  ],
+  "engine": "llama.cpp",
+  "target_libraries": [
+    {
+      "name": "llm_engine_cuda.node",
+      "type": "llm_engine",
+      "version": "0.1.2"
+    },
+    {
+      "name": "liblmstudio_bindings_cuda.node",
+      "type": "liblmstudio",
+      "version": "0.2.26"
+    }
+  ],
+  "platform": "win",
+  "cpu": {
+    "architecture": "x86_64",
+    "instruction_set_extensions": [
+      "AVX2"
+    ]
+  },
+  "gpu": {
+    "make": "Nvidia",
+    "framework": "CUDA"
+  },
+  "supported_model_formats": [
+    "gguf"
+  ],
+  "manifest_version": "4",
+  "extension_type": "engine",
+  "vendor_lib_package_names": [
+    "win-llama-cuda-vendor-v2"
+  ],
+  "minimum_lmstudio_version": "0.4.0+15",
+  "minimum_llmster_version": "0.0.1+9",
+  "engine_protocol_server": {
+    "runtime_kind": "llama-server",
+    "executable_relative_path": "llama-server.exe"
+  },
+  "name": "test-llama.cpp-win-x86_64-nvidia-cuda-avx2"
+}
